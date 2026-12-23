@@ -1,12 +1,18 @@
-# Telco Customer Churn API (Flask + Docker)
+# Telco Customer Churn Prediction API
 
-IBM Telco Customer Churn dataseti asosida o'qitilgan modelni Flask API (8000-port) va Docker orqali ishga tushirish loyihasi.
+End-to-end ML service built with Python 3.12, Scikit-learn, Flask, Gunicorn, and Docker on the IBM Telco Customer Churn dataset.
 
-## Ishga tushirish (Docker)
+## Files
+- app.py: Flask app with /, /health, and /predict endpoints
+- models/model.pkl: Serialized LogisticRegression model (30 features)
+- Dockerfile: Gunicorn container on port 8000
+- requirements.txt: Python dependencies
+
+## Run with Docker
 docker build -t churn-api .
 docker run -d --name churn-api -p 8000:8000 churn-api
 
-## Endpointlar
-- GET / — API holati
-- GET /health — sog'lomlik tekshiruvi
-- POST /predict — JSON (records yoki bitta obyekt) bo'yicha bashorat
+## Endpoints
+- GET /
+- GET /health
+- POST /predict
