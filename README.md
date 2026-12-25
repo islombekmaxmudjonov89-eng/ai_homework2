@@ -16,3 +16,4 @@ docker run -d --name churn-api -p 8000:8000 churn-api
 - GET /
 - GET /health
 - POST /predict
+# my_ai_project
